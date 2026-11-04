@@ -42,7 +42,7 @@ function Transactions() {
       account_id: (f.get("account") as string) || null,
       category: chosen === "auto" ? categorize(description, amount) : chosen,
     });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Transaction added");
     setAdding(false);
     refresh();

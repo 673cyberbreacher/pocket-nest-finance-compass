@@ -17,8 +17,8 @@ describe("notifications", () => {
   const today = new Date("2026-11-10T00:00:00");
   const tx = (amount: number) => ({ id: "1", occurred_at: "2026-11-05", description: "x", amount, category: "Food & Dining", source: "demo", account_id: null });
   it("warns at 80% and flags over budget", () => {
-    expect(notifications([tx(-850)], [{ category: "Food & Dining", monthly_limit: 1000 }], [], today)[0].tone).toBe("warning");
-    expect(notifications([tx(-1200)], [{ category: "Food & Dining", monthly_limit: 1000 }], [], today)[0].tone).toBe("danger");
+    expect(notifications([tx(-850)], [{ category: "Food & Dining", monthly_limit: 1000 }], [], today)[0]?.tone).toBe("warning");
+    expect(notifications([tx(-1200)], [{ category: "Food & Dining", monthly_limit: 1000 }], [], today)[0]?.tone).toBe("danger");
   });
   it("alerts recurring due within 7 days only", () => {
     expect(notifications([], [], [{ name: "Rent", amount: 1, next_date: "2026-11-15" }], today)).toHaveLength(1);

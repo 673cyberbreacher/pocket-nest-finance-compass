@@ -22,7 +22,7 @@ function Recurring() {
       user_id: await uid(), name: String(f.get("name")), amount: Number(f.get("amount")),
       category: String(f.get("category")), cadence: String(f.get("cadence")), next_date: String(f.get("next")),
     });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     e.currentTarget.reset(); refresh();
   }
   async function del(id: string) { await supabase.from("recurring").delete().eq("id", id); refresh(); }

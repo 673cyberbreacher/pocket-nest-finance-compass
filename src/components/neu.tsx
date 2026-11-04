@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export function Panel({ className, children, delay = 0 }: { className?: string; children: ReactNode; delay?: number }) {
+export function Panel({ className, children, delay = 0 }: { className?: string; children: ReactNode; delay?: number | undefined }) {
   return (
     <section className={cn("neu animate-rise p-5", className)} style={{ animationDelay: `${delay}ms` }}>
       {children}
@@ -23,7 +23,7 @@ export function PageHeader({ title, sub, action }: { title: string; sub?: string
   );
 }
 
-export function Stat({ label, value, tone, delay }: { label: string; value: string; tone?: "income" | "expense"; delay?: number }) {
+export function Stat({ label, value, tone, delay }: { label: string; value: string; tone?: "income" | "expense"; delay?: number | undefined }) {
   return (
     <Panel delay={delay}>
       <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{label}</p>
@@ -47,7 +47,7 @@ export function NeuButton({ className, active, ...p }: React.ButtonHTMLAttribute
 
 export const fieldCls = "neu-inset w-full rounded-xl px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring/40";
 
-export function Bar({ pct, tone }: { pct: number; tone?: "danger" | "warning" }) {
+export function Bar({ pct, tone }: { pct: number; tone?: "danger" | "warning" | undefined }) {
   return (
     <div className="neu-inset h-3 overflow-hidden rounded-full">
       <div

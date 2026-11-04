@@ -20,7 +20,7 @@ function Goals() {
     const { error } = await supabase.from("goals").insert({
       user_id: await uid(), name: String(f.get("name")), target: Number(f.get("target")), deadline: (f.get("deadline") as string) || null,
     });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     e.currentTarget.reset(); refresh();
   }
   async function contribute(id: string, saved: number, add: number) {

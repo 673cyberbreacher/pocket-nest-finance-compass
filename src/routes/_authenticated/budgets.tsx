@@ -21,7 +21,7 @@ function Budgets() {
     const { error } = await supabase.from("budgets").upsert(
       { user_id: await uid(), category: String(f.get("category")), monthly_limit: Number(f.get("limit")) },
       { onConflict: "user_id,category" });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     e.currentTarget.reset(); refresh();
   }
   async function del(id: string) { await supabase.from("budgets").delete().eq("id", id); refresh(); }
