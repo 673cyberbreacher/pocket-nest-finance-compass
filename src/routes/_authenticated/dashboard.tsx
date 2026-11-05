@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useFinance } from "@/lib/data";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { uid, useFinance, useRefresh } from "@/lib/data";
 import { byCategory, byMonth, currentMonth, money, monthKey, totals } from "@/lib/finance";
-import { PageHeader, Panel, Stat, Bar } from "@/components/neu";
+import { NeuButton, PageHeader, Panel, Stat, Bar } from "@/components/neu";
 import { CashflowChart, CategoryDonut, legendColor } from "@/components/charts";
 import { TxList } from "@/components/tx-list";
 
@@ -11,14 +13,27 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 });
 
 function Dashboard() {
-  const { accounts, transactions, goals } = useFinance();
+  const { accounts, transactions, goals, budgets, recurring } = useFinance();
+  const refresh = useRefresh();
+  const hasData = accounts.length + transactions.length + goals.length + budgets.length + recurring.length > 0;
+  async function resetAll() {
+    if (!confirm("Remove ALL your data (accounts, transactions, budgets, goals, recurring) and start from zero? This cannot be undone.")) return;
+    const id = await uid();
+    for (const t of ["transactions", "recurring", "goals", "budgets", "accounts"] as const) {
+      const { error } = await supabase.from(t).delete().eq("user_id", id);
+      if (error) { toast.error(error.message); return; }
+    }
+    toast.success("All data removed — you're starting fresh");
+    refresh();
+  }
   const month = transactions.filter((t) => monthKey(t.occurred_at) === currentMonth());
   const t = totals(month);
   const cats = byCategory(month).slice(0, 5);
   const balance = accounts.reduce((s, a) => s + a.balance, 0);
   return (
     <>
-      <PageHeader title="Overview" sub="This month at a glance" />
+      <PageHeader title="Overview" sub={accounts.some((a) => a.is_demo) ? "You're viewing sample data" : "This month at a glance"}
+        action={hasData ? <NeuButton onClick={resetAll} className="text-expense">Clear all data &amp; start from zero</NeuButton> : undefined} />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Net balance" value={money(balance)} delay={0} />
         <Stat label="Income" value={money(t.income)} tone="income" delay={60} />
