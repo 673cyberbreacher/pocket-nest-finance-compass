@@ -39,7 +39,7 @@ function Landing() {
       <section className="py-20 text-center animate-rise">
         <h1 className="mx-auto max-w-2xl text-4xl font-bold md:text-6xl">Money, softly in focus.</h1>
         <p className="mx-auto mt-5 max-w-lg text-muted-foreground">
-          One calm place for income, spending, budgets and goals. Start from zero and add your own accounts and transactions.
+          One calm place for income, spending, budgets and goals. Starts with realistic sample data so you can explore right away.
         </p>
         <Link to="/auth" className="neu mt-10 inline-block rounded-2xl px-8 py-4 font-semibold text-primary transition-transform hover:scale-[1.03]">
           Get started
