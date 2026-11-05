@@ -174,7 +174,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      seed_demo_for: { Args: { u: string }; Returns: undefined }
     }
     Enums: {
       [_ in never]: never

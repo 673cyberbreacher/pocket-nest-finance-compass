@@ -48,7 +48,7 @@ function Auth() {
     <main className="grid min-h-screen place-items-center px-4">
       <Panel className="w-full max-w-sm p-8">
         <h1 className="text-2xl font-semibold">{mode === "in" ? "Welcome back" : "Create account"}</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Your finances, private to your account.</p>
+        <p className="mt-1 text-sm text-muted-foreground">New accounts start with sample data.</p>
         <form onSubmit={submit} className="mt-6 space-y-4">
           <input name="email" type="email" required placeholder="Email" className={fieldCls} />
           <input name="password" type="password" required minLength={6} placeholder="Password" className={fieldCls} />
