@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Landmark, CreditCard, Smartphone, KeyRound } from "lucide-react";
-import { useFinance } from "@/lib/data";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { uid, useFinance, useRefresh } from "@/lib/data";
 import { money } from "@/lib/finance";
 import { INTEGRATIONS } from "@/lib/integrations";
-import { PageHeader, Panel } from "@/components/neu";
+import { NeuButton, PageHeader, Panel, fieldCls } from "@/components/neu";
 
 export const Route = createFileRoute("/_authenticated/accounts")({
   head: () => ({ meta: [{ title: "Linked accounts — Ledgerly" }] }),
@@ -14,9 +16,35 @@ const icons = { bank: Landmark, card: CreditCard, upi: Smartphone } as Record<st
 
 function Accounts() {
   const { accounts } = useFinance();
+  const refresh = useRefresh();
+  async function add(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget, f = new FormData(form);
+    const { error } = await supabase.from("accounts").insert({
+      user_id: await uid(), name: String(f.get("name")), kind: String(f.get("kind")),
+      provider: String(f.get("provider")) || "Manual", balance: Number(f.get("balance")) || 0,
+    });
+    if (error) { toast.error(error.message); return; }
+    form.reset(); refresh();
+  }
+  async function setBalance(id: string, balance: number) {
+    const { error } = await supabase.from("accounts").update({ balance }).eq("id", id);
+    if (error) toast.error(error.message); else { toast.success("Balance updated"); refresh(); }
+  }
+  async function del(id: string) { await supabase.from("accounts").delete().eq("id", id); refresh(); }
   return (
     <>
-      <PageHeader title="Accounts" sub="Your accounts and available sync integrations" />
+      <PageHeader title="Accounts" sub="Add your accounts and keep balances up to date" />
+      <Panel className="mb-6">
+        <form onSubmit={add} className="grid gap-3 sm:grid-cols-5">
+          <input name="name" required placeholder="Account name" className={fieldCls + " sm:col-span-2"} />
+          <select name="kind" className={fieldCls}><option value="bank">Bank</option><option value="card">Card</option><option value="upi">UPI</option></select>
+          <input name="provider" placeholder="Bank / app" className={fieldCls} />
+          <input name="balance" type="number" step="0.01" placeholder="Balance (0)" className={fieldCls} />
+          <NeuButton className="text-primary sm:col-span-5">Add account</NeuButton>
+        </form>
+      </Panel>
+      {accounts.length === 0 && <p className="mb-6 text-sm text-muted-foreground">No accounts yet.</p>}
       <div className="grid gap-5 md:grid-cols-3">
         {accounts.map((a, i) => {
           const Icon = icons[a.kind] ?? Landmark;
@@ -27,7 +55,11 @@ function Accounts() {
                 <div className="min-w-0"><p className="truncate font-semibold">{a.name}</p><p className="text-xs text-muted-foreground">{a.provider}</p></div>
               </div>
               <p className="mt-4 font-display text-xl font-semibold">{money(a.balance)}</p>
-              {a.is_demo && <span className="mt-3 inline-block rounded-full bg-accent px-2.5 py-1 text-xs font-medium text-accent-foreground">Demo account · not synced</span>}
+              <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); setBalance(a.id, Number(new FormData(e.currentTarget).get("bal")) || 0); }}>
+                <input name="bal" type="number" step="0.01" defaultValue={a.balance} aria-label="Balance" className={fieldCls} />
+                <NeuButton className="text-primary">Save</NeuButton>
+              </form>
+              <button onClick={() => del(a.id)} className="mt-3 text-xs text-muted-foreground hover:text-expense">Remove account</button>
             </Panel>
           );
         })}
