@@ -6,7 +6,7 @@ import { NeuButton, PageHeader, Panel } from "@/components/neu";
 import { CashflowChart, CategoryBars, CategoryDonut } from "@/components/charts";
 
 export const Route = createFileRoute("/_authenticated/analytics")({
-  head: () => ({ meta: [{ title: "Spending analytics — Ledgerly" }] }),
+  head: () => ({ meta: [{ title: "Spending analytics — Money Point" }] }),
   component: Analytics,
 });
 

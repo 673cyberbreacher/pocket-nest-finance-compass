@@ -5,7 +5,7 @@ import { byCategory, byMonth, money, monthLabel, totals } from "@/lib/finance";
 import { NeuButton, PageHeader, Panel, Stat } from "@/components/neu";
 
 export const Route = createFileRoute("/_authenticated/reports")({
-  head: () => ({ meta: [{ title: "Monthly reports — Ledgerly" }] }),
+  head: () => ({ meta: [{ title: "Monthly reports — Money Point" }] }),
   component: Reports,
 });
 

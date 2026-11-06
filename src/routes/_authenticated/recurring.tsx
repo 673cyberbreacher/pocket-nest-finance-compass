@@ -6,7 +6,7 @@ import { CATEGORIES, money } from "@/lib/finance";
 import { NeuButton, PageHeader, Panel, fieldCls } from "@/components/neu";
 
 export const Route = createFileRoute("/_authenticated/recurring")({
-  head: () => ({ meta: [{ title: "Recurring payments — Ledgerly" }] }),
+  head: () => ({ meta: [{ title: "Recurring payments — Money Point" }] }),
   component: Recurring,
 });
 

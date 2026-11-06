@@ -6,7 +6,7 @@ import { money } from "@/lib/finance";
 import { Bar, NeuButton, PageHeader, Panel, fieldCls } from "@/components/neu";
 
 export const Route = createFileRoute("/_authenticated/goals")({
-  head: () => ({ meta: [{ title: "Savings goals — Ledgerly" }] }),
+  head: () => ({ meta: [{ title: "Savings goals — Money Point" }] }),
   component: Goals,
 });
 

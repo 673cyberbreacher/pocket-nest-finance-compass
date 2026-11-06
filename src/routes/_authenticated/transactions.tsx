@@ -9,7 +9,7 @@ import { NeuButton, PageHeader, Panel, fieldCls } from "@/components/neu";
 import { TxList } from "@/components/tx-list";
 
 export const Route = createFileRoute("/_authenticated/transactions")({
-  head: () => ({ meta: [{ title: "Transactions — Ledgerly" }] }),
+  head: () => ({ meta: [{ title: "Transactions — Money Point" }] }),
   component: Transactions,
 });
 

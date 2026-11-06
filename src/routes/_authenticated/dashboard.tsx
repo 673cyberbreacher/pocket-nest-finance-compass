@@ -8,7 +8,7 @@ import { CashflowChart, CategoryDonut, legendColor } from "@/components/charts";
 import { TxList } from "@/components/tx-list";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{ title: "Dashboard — Ledgerly" }] }),
+  head: () => ({ meta: [{ title: "Dashboard — Money Point" }] }),
   component: Dashboard,
 });
 

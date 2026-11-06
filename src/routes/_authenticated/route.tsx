@@ -41,7 +41,7 @@ function Layout() {
   return (
     <div className="mx-auto flex min-h-screen max-w-7xl gap-6 p-4 md:p-6">
       <aside className="neu sticky top-6 hidden h-[calc(100vh-3rem)] w-56 shrink-0 flex-col p-4 md:flex">
-        <span className="px-3 pb-6 pt-2 font-display text-xl font-bold">Ledgerly</span>
+        <span className="px-3 pb-6 pt-2 font-display text-xl font-bold">Money Point</span>
         <nav className="flex flex-1 flex-col gap-2">
           {nav.map((n) => (
             <Link key={n.to} to={n.to} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-all hover:text-foreground"
@@ -56,7 +56,7 @@ function Layout() {
       </aside>
       <div className="min-w-0 flex-1 pb-24 md:pb-0">
         <div className="mb-6 flex items-center justify-end gap-3">
-          <span className="mr-auto font-display text-lg font-bold md:hidden">Money Junction</span>
+          <span className="mr-auto font-display text-lg font-bold md:hidden">Money Point</span>
           <Notifications />
           <ThemeToggle />
           <button onClick={signOut} aria-label="Sign out" className="neu-sm grid h-10 w-10 place-items-center rounded-xl md:hidden"><LogOut className="h-4 w-4" /></button>
