@@ -6,7 +6,7 @@ import { CATEGORIES, byCategory, currentMonth, money, monthKey } from "@/lib/fin
 import { Bar, NeuButton, PageHeader, Panel, fieldCls } from "@/components/neu";
 
 export const Route = createFileRoute("/_authenticated/budgets")({
-  head: () => ({ meta: [{ title: "Budgets — Ledgerly" }] }),
+  head: () => ({ meta: [{ title: "Budgets — Money Point" }] }),
   component: Budgets,
 });
 

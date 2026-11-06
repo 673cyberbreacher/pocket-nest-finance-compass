@@ -8,10 +8,10 @@ import { NeuButton, Panel, fieldCls } from "@/components/neu";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign in — Ledgerly" },
-      { name: "description", content: "Sign in or create your Ledgerly account." },
-      { property: "og:title", content: "Sign in — Ledgerly" },
-      { property: "og:description", content: "Sign in or create your Ledgerly account." },
+      { title: "Sign in — Money Point" },
+      { name: "description", content: "Sign in or create your Money Point account." },
+      { property: "og:title", content: "Sign in — Money Point" },
+      { property: "og:description", content: "Sign in or create your Money Point account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

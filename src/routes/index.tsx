@@ -11,9 +11,9 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "Ledgerly — Calm, clear personal finance" },
+      { title: "Money Point — Calm, clear personal finance" },
       { name: "description", content: "Income, expenses, budgets, savings goals and monthly reports in one soft, focused dashboard." },
-      { property: "og:title", content: "Ledgerly — Calm, clear personal finance" },
+      { property: "og:title", content: "Money Point — Calm, clear personal finance" },
       { property: "og:description", content: "Income, expenses, budgets, savings goals and monthly reports in one place." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -33,7 +33,7 @@ function Landing() {
   return (
     <main className="mx-auto max-w-5xl px-5 py-8">
       <header className="flex items-center justify-between">
-        <span className="font-display text-xl font-bold">Ledgerly</span>
+        <span className="font-display text-xl font-bold">Money Point</span>
         <ThemeToggle />
       </header>
       <section className="py-20 text-center animate-rise">
