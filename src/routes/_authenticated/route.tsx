@@ -56,7 +56,7 @@ function Layout() {
       </aside>
       <div className="min-w-0 flex-1 pb-24 md:pb-0">
         <div className="mb-6 flex items-center justify-end gap-3">
-          <span className="mr-auto font-display text-lg font-bold md:hidden">Ledgerly</span>
+          <span className="mr-auto font-display text-lg font-bold md:hidden">Money Junction</span>
           <Notifications />
           <ThemeToggle />
           <button onClick={signOut} aria-label="Sign out" className="neu-sm grid h-10 w-10 place-items-center rounded-xl md:hidden"><LogOut className="h-4 w-4" /></button>
