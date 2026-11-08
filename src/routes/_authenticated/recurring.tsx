@@ -6,7 +6,7 @@ import { CATEGORIES, money } from "@/lib/finance";
 import { NeuButton, PageHeader, Panel, fieldCls } from "@/components/neu";
 
 export const Route = createFileRoute("/_authenticated/recurring")({
-  head: () => ({ meta: [{ title: "Recurring payments — Money Point" }] }),
+  head: () => ({ meta: [{ title: "Recurring payments — Money Point" }, { name: "description", content: "Keep track of recurring bills, subscriptions and upcoming payments." }, { property: "og:title", content: "Recurring payments — Money Point" }, { property: "og:description", content: "Keep track of recurring bills, subscriptions and upcoming payments." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Recurring,
 });
 

@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useFinance } from "@/lib/data";
-import { byCategory, byMonth, money, monthLabel, totals } from "@/lib/finance";
+import { byCategory, byMonth, money, monthLabel, totals, downloadTransactions } from "@/lib/finance";
+import { Download } from "lucide-react";
 import { NeuButton, PageHeader, Panel, Stat } from "@/components/neu";
 
 export const Route = createFileRoute("/_authenticated/reports")({
-  head: () => ({ meta: [{ title: "Monthly reports — Money Point" }] }),
+  head: () => ({ meta: [{ title: "Monthly reports — Money Point" }, { name: "description", content: "Review and download your monthly income and spending reports." }, { property: "og:title", content: "Monthly reports — Money Point" }, { property: "og:description", content: "Monthly totals, spending categories and largest expenses." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Reports,
 });
 
@@ -20,18 +21,15 @@ function Reports() {
   const biggest = [...txs].filter((x) => x.amount < 0).sort((a, b) => a.amount - b.amount).slice(0, 5);
 
   function csv() {
-    const rows = [["date", "description", "category", "amount"], ...txs.map((x) => [x.occurred_at, `"${x.description}"`, x.category, x.amount])];
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([rows.map((r) => r.join(",")).join("\n")], { type: "text/csv" }));
-    a.download = `report-${m}.csv`; a.click();
+    downloadTransactions(txs, `money-point-report-${m}.csv`);
   }
 
   return (
     <>
       <PageHeader title="Monthly report" sub={m && monthLabel(m)}
         action={<div className="flex gap-2">
-          <select value={m} onChange={(e) => setM(e.target.value)} className="neu-sm rounded-xl px-3 py-2 text-sm">{months.map((x) => <option key={x} value={x}>{monthLabel(x)}</option>)}</select>
-          <NeuButton onClick={csv}>Export CSV</NeuButton>
+          <select aria-label="Report month" disabled={!months.length} value={m} onChange={(e) => setM(e.target.value)} className="neu-sm rounded-xl px-3 py-2 text-sm">{!months.length && <option value="">No reports yet</option>}{months.map((x) => <option key={x} value={x}>{monthLabel(x)}</option>)}</select>
+          <NeuButton onClick={csv} disabled={!txs.length}><Download className="h-4 w-4" />Export CSV</NeuButton>
         </div>} />
       <div className="grid gap-5 sm:grid-cols-4">
         <Stat label="Income" value={money(t.income)} tone="income" />

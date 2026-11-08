@@ -6,7 +6,7 @@ import { NeuButton, PageHeader, Panel } from "@/components/neu";
 import { CashflowChart, CategoryBars, CategoryDonut } from "@/components/charts";
 
 export const Route = createFileRoute("/_authenticated/analytics")({
-  head: () => ({ meta: [{ title: "Spending analytics — Money Point" }] }),
+  head: () => ({ meta: [{ title: "Spending analytics — Money Point" }, { name: "description", content: "Explore your income, spending trends and category breakdowns." }, { property: "og:title", content: "Spending analytics — Money Point" }, { property: "og:description", content: "Explore your income, spending trends and category breakdowns." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Analytics,
 });
 

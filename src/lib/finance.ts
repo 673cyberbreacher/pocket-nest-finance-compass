@@ -28,6 +28,33 @@ export const money = (n: number) => inr.format(n);
 
 export type Tx = { id: string; occurred_at: string; description: string; amount: number; category: string; source: string; account_id: string | null };
 
+export function filterTransactions(txs: Tx[], filters: { query: string; category: string; type: "all" | "in" | "out"; month: string; account: string }) {
+  const query = filters.query.trim().toLowerCase();
+  return txs.filter((t) =>
+    (!query || t.description.toLowerCase().includes(query)) &&
+    (filters.category === "all" || t.category === filters.category) &&
+    (filters.type === "all" || (filters.type === "in" ? t.amount > 0 : t.amount < 0)) &&
+    (filters.month === "all" || monthKey(t.occurred_at) === filters.month) &&
+    (filters.account === "all" || t.account_id === filters.account));
+}
+
+export function transactionsCsv(txs: Tx[]) {
+  const cell = (value: string | number) => {
+    const text = String(value);
+    const safe = typeof value === "string" && /^[=+\-@\t\r\n]/.test(text) ? "'" + text : text;
+    return '"' + safe.replaceAll('"', '""') + '"';
+  };
+  return [["date", "description", "category", "amount"], ...txs.map((t) => [t.occurred_at, t.description, t.category, t.amount])]
+    .map((row) => row.map(cell).join(",")).join("\r\n");
+}
+
+export function downloadTransactions(txs: Tx[], filename: string) {
+  const url = URL.createObjectURL(new Blob(["\uFEFF" + transactionsCsv(txs)], { type: "text/csv;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export const monthKey = (d: string) => d.slice(0, 7);
 
 export function totals(txs: Tx[]) {
