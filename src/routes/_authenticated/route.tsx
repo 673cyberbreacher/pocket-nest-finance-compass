@@ -5,7 +5,7 @@ import { Bell, LayoutDashboard, List, PiggyBank, Target, Repeat, BarChart3, File
 import { supabase } from "@/integrations/supabase/client";
 import { financeQuery, useFinance } from "@/lib/data";
 import { notifications } from "@/lib/finance";
-import { ThemeToggle } from "@/components/neu";
+import { NeuButton, ThemeToggle } from "@/components/neu";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated")({
@@ -50,23 +50,24 @@ function Layout() {
             </Link>
           ))}
         </nav>
-        <button onClick={signOut} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground hover:text-expense">
+        <NeuButton onClick={signOut} className="justify-start text-muted-foreground hover:text-expense">
           <LogOut className="h-4 w-4" />Sign out
-        </button>
+        </NeuButton>
       </aside>
       <div className="min-w-0 flex-1 pb-24 md:pb-0">
         <div className="mb-6 flex items-center justify-end gap-3">
           <span className="mr-auto font-display text-lg font-bold md:hidden">Money Point</span>
           <Notifications />
           <ThemeToggle />
-          <button onClick={signOut} aria-label="Sign out" className="neu-sm grid h-10 w-10 place-items-center rounded-xl md:hidden"><LogOut className="h-4 w-4" /></button>
+          <NeuButton onClick={signOut} aria-label="Sign out" title="Sign out" className="h-10 w-10 p-0 md:hidden"><LogOut className="h-4 w-4" /></NeuButton>
         </div>
         <Outlet />
       </div>
-      <nav className="neu fixed inset-x-3 bottom-3 z-40 flex justify-between overflow-x-auto p-2 md:hidden">
+      <nav aria-label="Main navigation" className="neu fixed inset-x-3 bottom-3 z-40 grid grid-cols-4 gap-1 p-2 md:hidden">
         {nav.map((n) => (
-          <Link key={n.to} to={n.to} aria-label={n.label} className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-muted-foreground" activeProps={{ className: "neu-inset !text-primary" }}>
+          <Link key={n.to} to={n.to} aria-label={n.label} className="flex min-h-11 min-w-0 flex-col items-center justify-center gap-1 rounded-xl text-muted-foreground" activeProps={{ className: "neu-inset !text-primary", "aria-current": "page" }}>
             <n.icon className="h-4 w-4" />
+            <span className="text-[10px] font-medium">{n.label}</span>
           </Link>
         ))}
       </nav>
@@ -80,12 +81,12 @@ function Notifications() {
   const [open, setOpen] = useState(false);
   return (
     <div className="relative">
-      <button onClick={() => setOpen(!open)} aria-label="Notifications" className="neu-sm relative grid h-10 w-10 place-items-center rounded-xl hover:text-primary">
+      <NeuButton onClick={() => setOpen(!open)} aria-label="Notifications" title="Notifications" aria-expanded={open} className="relative h-10 w-10 p-0">
         <Bell className="h-4 w-4" />
         {items.length > 0 && <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-expense px-1 text-[10px] font-bold text-primary-foreground">{items.length}</span>}
-      </button>
+      </NeuButton>
       {open && (
-        <div className="neu animate-rise absolute right-0 z-50 mt-3 w-80 p-3">
+        <div className="neu animate-rise absolute right-0 z-50 mt-3 max-h-96 w-72 max-w-[calc(100vw-7rem)] overflow-y-auto p-3">
           {items.length === 0 && <p className="p-3 text-sm text-muted-foreground">All clear.</p>}
           {items.map((n) => (
             <p key={n.id} className="flex gap-2 rounded-xl p-3 text-sm">
