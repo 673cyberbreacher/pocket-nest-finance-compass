@@ -54,7 +54,7 @@ function Layout() {
           <LogOut className="h-4 w-4" />Sign out
         </NeuButton>
       </aside>
-      <div className="min-w-0 flex-1 pb-24 md:pb-0">
+      <div className="min-w-0 flex-1 pb-36 md:pb-0">
         <div className="mb-6 flex items-center justify-end gap-3">
           <span className="mr-auto font-display text-lg font-bold md:hidden">Money Point</span>
           <Notifications />

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { categorize, notifications } from "@/lib/finance";
+import { categorize, notifications, filterTransactions, transactionsCsv, type Tx } from "@/lib/finance";
 
 describe("categorize", () => {
   it("maps known merchants", () => {
@@ -10,6 +10,25 @@ describe("categorize", () => {
   it("falls back by sign", () => {
     expect(categorize("Random", -10)).toBe("Other");
     expect(categorize("Random", 10)).toBe("Income");
+  });
+});
+
+describe("transaction filters and downloads", () => {
+  const rows: Tx[] = [
+    { id: "1", occurred_at: "2026-11-05", description: 'Cafe, "Lunch"', amount: -250, category: "Food & Dining", source: "manual", account_id: "bank" },
+    { id: "2", occurred_at: "2026-10-05", description: "Salary", amount: 10000, category: "Income", source: "manual", account_id: "card" },
+  ];
+  const all = { query: "", category: "all", type: "all" as const, month: "all", account: "all" };
+  it("combines search, category, direction, month and account", () => {
+    expect(filterTransactions(rows, { query: "  CAFE ", category: "Food & Dining", type: "out", month: "2026-11", account: "bank" }).map((t) => t.id)).toEqual(["1"]);
+    expect(filterTransactions(rows, { ...all, account: "missing" })).toEqual([]);
+    expect(filterTransactions(rows, all)).toHaveLength(2);
+  });
+  it("exports quotes and commas without altering numeric expenses", () => {
+    expect(transactionsCsv(rows)).toContain('"2026-11-05","Cafe, ""Lunch""","Food & Dining","-250"');
+  });
+  it("neutralizes spreadsheet formulas in descriptions", () => {
+    expect(transactionsCsv([{ ...rows[0], description: '=HYPERLINK("bad")' }])).toContain('"\'=HYPERLINK(""bad"")"');
   });
 });
 
