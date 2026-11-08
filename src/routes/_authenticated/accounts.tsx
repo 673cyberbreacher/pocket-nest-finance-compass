@@ -8,7 +8,7 @@ import { INTEGRATIONS } from "@/lib/integrations";
 import { NeuButton, PageHeader, Panel, fieldCls } from "@/components/neu";
 
 export const Route = createFileRoute("/_authenticated/accounts")({
-  head: () => ({ meta: [{ title: "Linked accounts — Money Point" }] }),
+  head: () => ({ meta: [{ title: "Linked accounts — Money Point" }, { name: "description", content: "Manage your bank, card and UPI accounts and balances." }, { property: "og:title", content: "Linked accounts — Money Point" }, { property: "og:description", content: "Manage your bank, card and UPI accounts and balances." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Accounts,
 });
 

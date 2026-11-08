@@ -6,7 +6,7 @@ import { CATEGORIES, byCategory, currentMonth, money, monthKey } from "@/lib/fin
 import { Bar, NeuButton, PageHeader, Panel, fieldCls } from "@/components/neu";
 
 export const Route = createFileRoute("/_authenticated/budgets")({
-  head: () => ({ meta: [{ title: "Budgets — Money Point" }] }),
+  head: () => ({ meta: [{ title: "Budgets — Money Point" }, { name: "description", content: "Manage monthly category limits and track budget progress." }, { property: "og:title", content: "Budgets — Money Point" }, { property: "og:description", content: "Manage monthly category limits and track budget progress." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Budgets,
 });
 
