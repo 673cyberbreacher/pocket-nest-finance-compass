@@ -28,7 +28,9 @@ describe("transaction filters and downloads", () => {
     expect(transactionsCsv(rows)).toContain('"2026-11-05","Cafe, ""Lunch""","Food & Dining","-250"');
   });
   it("neutralizes spreadsheet formulas in descriptions", () => {
-    expect(transactionsCsv([{ ...rows[0], description: '=HYPERLINK("bad")' }])).toContain('"\'=HYPERLINK(""bad"")"');
+    const row = rows[0];
+    if (!row) throw new Error("Missing transaction fixture");
+    expect(transactionsCsv([{ ...row, description: '=HYPERLINK("bad")' }])).toContain('"\'=HYPERLINK(""bad"")"');
   });
 });
 
