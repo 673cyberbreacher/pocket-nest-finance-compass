@@ -7,7 +7,7 @@ import { NeuButton, PageHeader, Panel, Stat, Bar } from "@/components/neu";
 import { CashflowChart, CategoryDonut, legendColor } from "@/components/charts";
 import { TxList } from "@/components/tx-list";
 import { useState } from "react";
-import { Plus, ArrowUpRight, CalendarDays } from "lucide-react";
+import { Plus, ArrowUpRight, CalendarDays, Trash2 } from "lucide-react";
 import { monthLabel } from "@/lib/finance";
 import { fieldCls } from "@/components/neu";
 
@@ -45,6 +45,7 @@ function Dashboard() {
     <>
       <PageHeader title="Overview" sub={accounts.some((a) => a.is_demo) ? "You're viewing sample data" : monthLabel(selectedMonth)}
         action={<div className="flex flex-wrap gap-3"><select aria-label="Overview month" value={selectedMonth} onChange={(e) => setSelectedMonth(e.target.value)} className={fieldCls + " w-auto"}>{months.map((m) => <option key={m} value={m}>{monthLabel(m)}</option>)}</select><Link to="/transactions" className="neu-sm inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-primary"><Plus className="h-4 w-4" />Add transaction</Link></div>} />
+      {hasData && <div className="mb-6"><NeuButton disabled={clearing} onClick={resetAll} className="max-w-full text-expense"><Trash2 className="h-4 w-4 shrink-0" /><span>{clearing ? "Removing data…" : "Clear all data & start from zero"}</span></NeuButton></div>}
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Account balance" value={money(balance)} delay={0} />
         <Stat label="Income" value={money(t.income)} tone="income" delay={60} />
@@ -92,7 +93,6 @@ function Dashboard() {
           <ul className="divide-y divide-border">{recurring.slice(0, 4).map((r) => <li key={r.id} className="flex items-center justify-between gap-3 py-3"><div className="min-w-0"><p className="truncate text-sm font-semibold">{r.name}</p><p className="text-xs text-muted-foreground">{new Date(r.next_date + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</p></div><span className="shrink-0 text-sm font-semibold">{money(r.amount)}</span></li>)}</ul>
         </Panel>
       </div>
-      {hasData && <div className="mt-8 flex justify-end"><NeuButton disabled={clearing} onClick={resetAll} className="text-expense">{clearing ? "Removing data…" : "Clear all data & start from zero"}</NeuButton></div>}
     </>
   );
 }
